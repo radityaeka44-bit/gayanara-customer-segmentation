@@ -17,51 +17,7 @@ st.set_page_config(
     layout="wide"
 )
 
-# Custom Styling to make it look premium (dark cards, nice badges)
-st.markdown("""
-<style>
-    .prediction-card {
-        background-color: rgba(30, 41, 59, 0.7);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 12px;
-        padding: 25px;
-        margin-top: 15px;
-    }
-    .badge-vip {
-        background-color: rgba(59, 130, 246, 0.2);
-        color: #3b82f6;
-        border: 1px solid rgba(59, 130, 246, 0.4);
-        padding: 8px 16px;
-        border-radius: 20px;
-        font-weight: bold;
-        font-size: 20px;
-        display: inline-block;
-        margin-top: 10px;
-    }
-    .badge-loyal {
-        background-color: rgba(16, 185, 129, 0.2);
-        color: #10b981;
-        border: 1px solid rgba(16, 185, 129, 0.4);
-        padding: 8px 16px;
-        border-radius: 20px;
-        font-weight: bold;
-        font-size: 20px;
-        display: inline-block;
-        margin-top: 10px;
-    }
-    .badge-churn {
-        background-color: rgba(239, 68, 68, 0.2);
-        color: #ef4444;
-        border: 1px solid rgba(239, 68, 68, 0.4);
-        padding: 8px 16px;
-        border-radius: 20px;
-        font-weight: bold;
-        font-size: 20px;
-        display: inline-block;
-        margin-top: 10px;
-    }
-</style>
-""", unsafe_allow_name_issubclass=True)
+# Modeling setup begins
 
 # ------------------------------------------------------------------------------
 # DATA & MODEL LOADING (DEFAULT GAYANARA DATA)
@@ -202,15 +158,13 @@ with tab1:
                 predicted_segment = hierarchical_label_map[predicted_cluster]
             
             # Show output badge
-            st.markdown('<div class="prediction-card">', unsafe_allow_html=True)
-            st.write(f"Berdasarkan input RFM, pelanggan tersebut dikelompokkan ke dalam segmen:")
+            st.write("Berdasarkan input RFM, pelanggan tersebut dikelompokkan ke dalam segmen:")
             if predicted_segment == "VIP - Premium":
-                st.markdown(f'<span class="badge-vip">👑 {predicted_segment}</span>', unsafe_allow_html=True)
+                st.success(f"👑 **{predicted_segment}**")
             elif predicted_segment == "Loyal - Setia":
-                st.markdown(f'<span class="badge-loyal">🤝 {predicted_segment}</span>', unsafe_allow_html=True)
+                st.info(f"🤝 **{predicted_segment}**")
             else:
-                st.markdown(f'<span class="badge-churn">⚠️ {predicted_segment}</span>', unsafe_allow_html=True)
-            st.markdown('</div>', unsafe_allow_html=True)
+                st.warning(f"⚠️ **{predicted_segment}**")
             
             # Show metrics comparison to average
             st.markdown("#### Detail Profil Perbandingan:")
